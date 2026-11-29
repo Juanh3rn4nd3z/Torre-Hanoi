@@ -1,0 +1,27 @@
+Markdown
+## Requisitos e Instalación
+
+Para que el proyecto funcione en cualquier computadora solo necesitas **Python 3.10 o superior** (compatible con Python 3.10–3.14) y la librería **ursina**.
+
+### 1. Clonar el repositorio
+```bash
+git clone [https://github.com/Juanh3rn4nd3z/Torre-Hanoi.git](https://github.com/Juanh3rn4nd3z/Torre-Hanoi.git)
+cd Torre-Hanoi
+2. Instalar la dependencia necesaria
+Windows:
+
+PowerShell
+pip install ursina
+macOS:
+
+Bash
+pip3 install ursina
+3. Ejecutar el juego
+Windows:
+
+PowerShell
+python Torre-Hanoi.py
+macOS:
+
+Bash
+python3 Torre-Hanoi.py
