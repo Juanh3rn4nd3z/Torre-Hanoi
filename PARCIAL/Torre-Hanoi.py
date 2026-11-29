@@ -11,7 +11,7 @@ import os
 # Instancia principal de Ursina y configuración básica de la ventana
 app = Ursina()
 
-window.title = "Torre de Hanoi"
+window.title = "Torre de Hanoi - Edición Sakura"
 window.borderless = False
 window.fps_counter.enabled = False
 window.entity_counter.enabled = False
@@ -687,7 +687,6 @@ def crear_estrella_5p(padre, pos=(0, 0, 0), tam=0.032, encendido=True, con_sombr
 
 
 def crear_grupo_tres_estrellas(padre, pos=(0, 0, 0), escala=(0.42, 0.19, 1.0)):
-    # Crea el arco de 3 estrellas usando Estrella_Logro.png individual o respaldos
     raiz = Entity(parent=padre, position=pos, scale=(1, 1, 1))
     escala_x = escala[0] if isinstance(escala, (tuple, list, Vec3)) else escala
     escala_y = escala[1] if isinstance(escala, (tuple, list, Vec3)) else escala
@@ -1730,7 +1729,8 @@ def iniciar_demo_resolucion():
     pasos = []
     _generar_secuencia_hanoi(NUM_DISCOS, 0, 1, 2, pasos)
 
-    intervalo = 0.36 if NUM_DISCOS <= 5 else 0.20
+    # Intervalo más pausado para apreciar cada movimiento individualmente
+    intervalo = 0.72 if NUM_DISCOS <= 5 else 0.48
     mensaje.text = f"Demostración automática ({len(pasos)} pasos óptimos)..."
     mensaje.color = BTN_VERDE
 
