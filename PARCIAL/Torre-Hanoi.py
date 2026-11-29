@@ -127,15 +127,15 @@ HDR_DIFICIL      = c_rgb(124, 68, 184)
 
 ORO_BRILLO        = c_rgb(255, 248, 168)
 ORO_VIVO          = c_rgb(255, 206, 36)
-ORO_FACETA_CLARA  = c_rgb(255, 228, 96)
-ORO_FACETA_OSC    = c_rgb(218, 148, 18)
-ORO_BORDE_ESTRELLA= c_rgb(156, 86, 8)
+ORO_FACETA_CLARA  = c_rgb(255, 232, 118)
+ORO_FACETA_OSC    = c_rgb(224, 150, 18)
+ORO_BORDE_ESTRELLA= c_rgb(184, 108, 10)
 ORO_SOMBRA        = c_rgb(120, 62, 6)
 CINTA_ORO         = c_rgb(244, 186, 58)
 CINTA_PLIEGUE     = c_rgb(208, 132, 28)
-ESTRELLA_VACIA    = c_rgb(68, 80, 120)
-ESTRELLA_VACIA_B  = c_rgb(42, 50, 78)
-ESTRELLA_VACIA_N  = c_rgb(92, 106, 154)
+ESTRELLA_VACIA    = c_rgb(74, 84, 118)
+ESTRELLA_VACIA_B  = c_rgb(52, 60, 88)
+ESTRELLA_VACIA_N  = c_rgb(104, 116, 156)
 
 MADERA_CLARA      = c_rgb(218, 144, 74)
 MADERA_OSCURA     = c_rgb(142, 82, 34)
@@ -171,14 +171,14 @@ COLORES_BORDE_DISCOS = [
 
 window.color = CIELO_ALTO
 
-# Textura compuesta de las 3 estrellas para el modal de victoria
+# Textura individual de estrella (Estrella_Logro.png) y respaldo de 3 estrellas (estrellas_nivel.png)
+tex_estrella_logro = _cargar_textura_fondo("Estrella_Logro") or _cargar_textura_fondo("estrella_logro")
 tex_estrellas_nivel = _cargar_textura_fondo("estrellas_nivel")
 
 # =====================================================================
 # EFECTOS DE SONIDO Y MÚSICA DE FONDO (VOLUMEN ALTO + RECORTE)
 # =====================================================================
 
-# Volúmenes altos de música de fondo según pantalla para que se escuche con claridad
 VOLUMEN_MUSICA_MENU = 1.0
 VOLUMEN_MUSICA_JUEGO = 0.95
 VOLUMEN_MUSICA_VICTORIA = 0.85
@@ -205,7 +205,6 @@ SONIDOS = {
     "victoria": _cargar_audio_seguro(["victoria"], 0.90),
 }
 
-# Estados de silencio y tokens para cancelar timers pendientes al cambiar de estado
 musica_silenciada = False
 silencio_completo = False
 juego_en_pausa = False
@@ -215,7 +214,6 @@ _id_corte_sfx = 0
 
 
 def _obtener_duracion_total(snd):
-    # Lee la duración real del clip (length es método en Panda3D/Ursina)
     if snd is None or snd.clip is None:
         return 0.0
     for fuente in (snd.clip, snd):
@@ -233,7 +231,6 @@ def _obtener_duracion_total(snd):
 
 
 def _obtener_duracion_recortada(snd, minimo_seg=0.05):
-    # Calcula cuánto debe sonar un clip restando el recorte configurado
     dur_total = _obtener_duracion_total(snd)
     if dur_total <= 0.0:
         return minimo_seg
@@ -243,7 +240,6 @@ def _obtener_duracion_recortada(snd, minimo_seg=0.05):
 
 
 def _obtener_volumen_musica_contexto():
-    # Ajusta el volumen de fondo según la vista activa
     if victoria_ui.enabled:
         return VOLUMEN_MUSICA_VICTORIA
     if mundo_juego_2d.enabled:
@@ -252,7 +248,6 @@ def _obtener_volumen_musica_contexto():
 
 
 def _programar_bucle_musica_recortada():
-    # Reproduce la música recortada y programa el siguiente ciclo sin duplicar reproducciones
     global _id_bucle_musica
     _id_bucle_musica += 1
     token_bucle = _id_bucle_musica
@@ -279,7 +274,6 @@ def _programar_bucle_musica_recortada():
 
 
 def actualizar_musica_fondo():
-    # Sincroniza reproducción, volumen y estado de mute de la música de fondo
     global _id_bucle_musica
     if musica_fondo is None:
         return
@@ -297,7 +291,6 @@ def actualizar_musica_fondo():
 
 
 def _reproducir_con_recorte(snd, volumen, recorte_inicio=0.0):
-    # Reproduce un efecto aplicando recorte inicial (si aplica) y deteniéndolo antes del final
     global _id_corte_sfx
     if snd is None or snd.clip is None:
         return
@@ -327,7 +320,6 @@ def _reproducir_con_recorte(snd, volumen, recorte_inicio=0.0):
 
 
 def reproducir_sonido(clave):
-    # Dispara efectos de juego (levantar, colocar, error, victoria)
     if silencio_completo or juego_en_pausa:
         return
     actualizar_musica_fondo()
@@ -337,7 +329,6 @@ def reproducir_sonido(clave):
 
 
 def reproducir_efecto_estrellas(cant_estrellas, es_auto=False):
-    # Reproduce el sonido de estrellas una vez por estrella ganada (nunca en Auto-Resolver)
     global _id_secuencia_estrellas
     _id_secuencia_estrellas += 1
     token_act = _id_secuencia_estrellas
@@ -362,7 +353,6 @@ def reproducir_efecto_estrellas(cant_estrellas, es_auto=False):
 # 2. VARIABLES GLOBALES, RÉCORDS Y PROGRESO DE ESTRELLAS
 # =====================================================================
 
-# Dificultades, cantidad de niveles por dificultad y discos asignados a cada nivel
 dificultades = ["Fácil", "Medio", "Difícil"]
 colores_hdr_dif = [HDR_FACIL, HDR_MEDIO, HDR_DIFICIL]
 cantidad_niveles_dif = {"Fácil": 5, "Medio": 5, "Difícil": 5}
@@ -394,7 +384,6 @@ records_por_nivel = {
 
 
 def guardar_progreso():
-    # Guarda estrellas y mejores marcas por nivel en JSON
     try:
         payload = {
             "estrellas": estrellas_progreso,
@@ -407,7 +396,6 @@ def guardar_progreso():
 
 
 def cargar_progreso():
-    # Carga progreso previo desde JSON validando tipos y rangos
     if not os.path.exists(ARCHIVO_PROGRESO):
         return
     try:
@@ -441,24 +429,20 @@ def cargar_progreso():
 
 
 def formatear_mm_ss(segundos_val):
-    # Formatea segundos a MM:SS
     total_seg = max(0, int(round(segundos_val)))
     return f"{total_seg // 60:02d}:{total_seg % 60:02d}"
 
 
 def obtener_limite_contrarreloj(num_discos):
-    # Calcula un tiempo límite base según la cantidad de discos del nivel
     mov_optimos = (2 ** num_discos) - 1
     return max(25.0, mov_optimos * 2.2)
 
 
-# Geometría de las tres torres en el mundo 2D
 NUM_DISCOS = 3
 posiciones_x = [-4.3, 0.0, 4.3]
 BASE_DISCOS_Y = -1.25
 ALTO_DISCO = 0.46
 
-# Estado de torres, discos, efectos y variables de partida
 torres = [[], [], []]
 todos_discos = []
 anillos_base = []
@@ -493,7 +477,6 @@ modo_auto_activo = False
 # =====================================================================
 
 def crear_capsula(padre, x, y, z, ancho, alto, col):
-    # Dibuja una píldora/barra con extremos redondeados usando un quad y dos círculos
     raiz = Entity(parent=padre, position=(x, y, z))
     w_rect = max(0.002, ancho - alto)
     q = Entity(parent=raiz, model='quad', scale=(w_rect, alto), color=col)
@@ -510,7 +493,6 @@ def crear_capsula(padre, x, y, z, ancho, alto, col):
 
 
 def crear_panel_redondeado(padre, x, y, z, ancho, alto, col_fondo, col_borde=None, radio=0.045):
-    # Construye un panel rectangular con esquinas redondeadas y borde opcional en una pasada
     raiz = Entity(parent=padre, position=(x, y, z))
 
     if col_borde:
@@ -538,7 +520,6 @@ def crear_panel_redondeado(padre, x, y, z, ancho, alto, col_fondo, col_borde=Non
 
 
 def crear_triangulo_punta(padre, x, y, z, tam=0.036, col=TEXTO_CAFE, rot_z=0):
-    # Genera un triángulo con 24 franjas finas para mantener la punta nítida sin escalones marcados
     raiz = Entity(parent=padre, position=(x, y, z), rotation_z=rot_z)
     pasos = 24
     largo_total = tam * 0.78
@@ -561,7 +542,24 @@ def crear_triangulo_punta(padre, x, y, z, tam=0.036, col=TEXTO_CAFE, rot_z=0):
 
 
 def crear_estrella_5p(padre, pos=(0, 0, 0), tam=0.032, encendido=True, con_sombra=True):
-    # Estrella de 5 puntas unida al centro con facetas de luz/sombra para HUD y tabla de estrellas
+    # Usa Estrella_Logro.png como imagen individual cuando está disponible
+    if tex_estrella_logro is not None:
+        raiz = Entity(
+            parent=padre,
+            model='quad',
+            texture=tex_estrella_logro,
+            position=pos,
+            scale=(tam, tam),
+            color=color.white if encendido else c_rgb(78, 86, 114, 195)
+        )
+
+        def set_estado_img(activo):
+            raiz.color = color.white if activo else c_rgb(78, 86, 114, 195)
+
+        raiz.set_encendido = set_estado_img
+        return raiz
+
+    # Respaldo geométrico redondeado si no existe Estrella_Logro.png
     raiz = Entity(parent=padre, position=pos)
 
     c_cuerpo = ORO_VIVO if encendido else ESTRELLA_VACIA
@@ -574,43 +572,21 @@ def crear_estrella_5p(padre, pos=(0, 0, 0), tam=0.032, encendido=True, con_sombr
     partes_osc    = []
     partes_borde  = []
 
-    if con_sombra:
-        sombra = Entity(
-            parent=raiz, model='circle',
-            position=(0, -tam * 0.04, 0.008),
-            scale=(tam * 0.72, tam * 0.72),
-            color=ORO_SOMBRA if encendido else SOMBRA_UI
-        )
-        partes_borde.append(sombra)
-
     borde_centro = Entity(
         parent=raiz, model='circle',
-        position=(0, 0, 0.003),
-        scale=(tam * 0.48, tam * 0.48),
+        position=(0, -tam * 0.01, 0.003),
+        scale=(tam * 0.52, tam * 0.52),
         color=c_borde
     )
     partes_borde.append(borde_centro)
 
     centro = Entity(
         parent=raiz, model='circle',
-        position=(0, 0, -0.002),
-        scale=(tam * 0.40, tam * 0.40),
+        position=(0, -tam * 0.01, -0.002),
+        scale=(tam * 0.44, tam * 0.44),
         color=c_cuerpo
     )
     partes_cuerpo.append(centro)
-
-    tramos_borde = [
-        (0.12, 0.40, 0.16),
-        (0.25, 0.30, 0.16),
-        (0.38, 0.19, 0.15),
-        (0.49, 0.09, 0.12),
-    ]
-    tramos_cuerpo = [
-        (0.11, 0.33, 0.15),
-        (0.24, 0.24, 0.15),
-        (0.37, 0.14, 0.14),
-        (0.48, 0.05, 0.11),
-    ]
 
     for p_idx in range(5):
         ang_deg = 90 + p_idx * 72
@@ -618,7 +594,11 @@ def crear_estrella_5p(padre, pos=(0, 0, 0), tam=0.032, encendido=True, con_sombr
         cos_a = math.cos(ang_rad)
         sin_a = math.sin(ang_rad)
 
-        for s_idx, (frac_d, ancho_f, largo_f) in enumerate(tramos_borde):
+        for s_idx, (frac_d, ancho_f, largo_f) in enumerate([
+            (0.14, 0.44, 0.18),
+            (0.28, 0.34, 0.18),
+            (0.41, 0.24, 0.16),
+        ]):
             eb = Entity(
                 parent=raiz, model='quad',
                 position=(cos_a * tam * frac_d, sin_a * tam * frac_d, 0.002 - s_idx * 0.0004),
@@ -628,7 +608,11 @@ def crear_estrella_5p(padre, pos=(0, 0, 0), tam=0.032, encendido=True, con_sombr
             )
             partes_borde.append(eb)
 
-        for s_idx, (frac_d, ancho_f, largo_f) in enumerate(tramos_cuerpo):
+        for s_idx, (frac_d, ancho_f, largo_f) in enumerate([
+            (0.14, 0.36, 0.17),
+            (0.28, 0.27, 0.17),
+            (0.40, 0.18, 0.15),
+        ]):
             ec = Entity(
                 parent=raiz, model='quad',
                 position=(cos_a * tam * frac_d, sin_a * tam * frac_d, -0.003 - s_idx * 0.0004),
@@ -638,31 +622,48 @@ def crear_estrella_5p(padre, pos=(0, 0, 0), tam=0.032, encendido=True, con_sombr
             )
             partes_cuerpo.append(ec)
 
+        punta_b = Entity(
+            parent=raiz, model='circle',
+            position=(cos_a * tam * 0.47, sin_a * tam * 0.47, 0.001),
+            scale=(tam * 0.21, tam * 0.21),
+            color=c_borde
+        )
+        partes_borde.append(punta_b)
+
+        punta_c = Entity(
+            parent=raiz, model='circle',
+            position=(cos_a * tam * 0.47, sin_a * tam * 0.47, -0.004),
+            scale=(tam * 0.15, tam * 0.15),
+            color=c_cuerpo
+        )
+        partes_cuerpo.append(punta_c)
+
         ef = Entity(
-            parent=raiz, model='quad',
+            parent=raiz, model='circle',
             position=(
-                cos_a * tam * 0.27 - sin_a * tam * 0.025,
-                sin_a * tam * 0.27 + cos_a * tam * 0.025,
+                cos_a * tam * 0.30 - sin_a * tam * 0.03,
+                sin_a * tam * 0.30 + cos_a * tam * 0.03,
                 -0.007
             ),
-            scale=(tam * 0.22, tam * 0.065),
-            rotation_z=ang_deg + 6,
+            scale=(tam * 0.12, tam * 0.08),
+            rotation_z=ang_deg,
             color=c_claro
         )
         partes_claro.append(ef)
 
     fac_osc = Entity(
         parent=raiz, model='circle',
-        position=(tam * 0.04, -tam * 0.04, -0.005),
-        scale=(tam * 0.20, tam * 0.20),
+        position=(tam * 0.04, -tam * 0.05, -0.005),
+        scale=(tam * 0.24, tam * 0.22),
         color=c_osc
     )
     partes_osc.append(fac_osc)
 
     brillo_c = Entity(
         parent=raiz, model='circle',
-        position=(-tam * 0.02, tam * 0.03, -0.009),
-        scale=(tam * 0.16, tam * 0.15),
+        position=(-tam * 0.04, tam * 0.06, -0.009),
+        scale=(tam * 0.20, tam * 0.14),
+        rotation_z=25,
         color=ORO_BRILLO if encendido else ESTRELLA_VACIA_N
     )
     partes_claro.append(brillo_c)
@@ -685,8 +686,67 @@ def crear_estrella_5p(padre, pos=(0, 0, 0), tam=0.032, encendido=True, con_sombr
     return raiz
 
 
+def crear_grupo_tres_estrellas(padre, pos=(0, 0, 0), escala=(0.42, 0.19, 1.0)):
+    # Crea el arco de 3 estrellas usando Estrella_Logro.png individual o respaldos
+    raiz = Entity(parent=padre, position=pos, scale=(1, 1, 1))
+    escala_x = escala[0] if isinstance(escala, (tuple, list, Vec3)) else escala
+    escala_y = escala[1] if isinstance(escala, (tuple, list, Vec3)) else escala
+
+    if tex_estrella_logro is not None:
+        e_izq = Entity(
+            parent=raiz, model='quad', texture=tex_estrella_logro,
+            position=(-escala_x * 0.29, -escala_y * 0.11, 0.01),
+            rotation_z=-14, scale=(escala_y * 0.82, escala_y * 0.82),
+            color=color.white
+        )
+        e_cen = Entity(
+            parent=raiz, model='quad', texture=tex_estrella_logro,
+            position=(0.0, escala_y * 0.08, -0.015),
+            rotation_z=0, scale=(escala_y * 1.02, escala_y * 1.02),
+            color=color.white
+        )
+        e_der = Entity(
+            parent=raiz, model='quad', texture=tex_estrella_logro,
+            position=(escala_x * 0.29, -escala_y * 0.11, 0.01),
+            rotation_z=14, scale=(escala_y * 0.82, escala_y * 0.82),
+            color=color.white
+        )
+        estrellas_hijas = [e_izq, e_cen, e_der]
+
+        def set_cantidad_estrellas(cant):
+            for idx_e, est_ent in enumerate(estrellas_hijas):
+                est_ent.color = color.white if idx_e < cant else c_rgb(78, 86, 114, 195)
+
+        def animar_rebote(cant):
+            set_cantidad_estrellas(cant)
+            for idx_e, est_ent in enumerate(estrellas_hijas):
+                tam_obj = escala_y * (1.02 if idx_e == 1 else 0.82)
+                est_ent.scale = 0
+                invoke(
+                    est_ent.animate_scale,
+                    (tam_obj, tam_obj),
+                    duration=0.42,
+                    curve=curve.out_back,
+                    delay=idx_e * 0.09
+                )
+
+        raiz.set_cantidad_estrellas = set_cantidad_estrellas
+        raiz.animar_rebote = animar_rebote
+    elif tex_estrellas_nivel is not None:
+        Entity(parent=raiz, model='quad', texture=tex_estrellas_nivel, scale=escala, color=color.white)
+        raiz.set_cantidad_estrellas = lambda cant: None
+        raiz.animar_rebote = lambda cant: None
+    else:
+        for px_f, py_f, tam_f in [(-0.13, -0.02, 0.12), (0.0, 0.02, 0.15), (0.13, -0.02, 0.12)]:
+            crear_estrella_5p(raiz, pos=(px_f, py_f, 0), tam=tam_f, encendido=True, con_sombra=True)
+        raiz.set_cantidad_estrellas = lambda cant: None
+        raiz.animar_rebote = lambda cant: None
+
+    raiz.escala_base = Vec3(1.0, 1.0, 1.0)
+    return raiz
+
+
 def crear_boton_pildora_menu(padre, texto, pos, escala, col_prin, col_som, col_txt, escala_txt=1.22, offset_txt_x=0.03, accion=None):
-    # Crea un botón tipo cápsula con sombra inferior y brillo superior
     x, y, z = pos
     w, h = escala
 
@@ -761,7 +821,6 @@ def crear_logo_salir(padre, x, y, z, tam=0.030, col=TEXTO_ROJO_OSC, col_btn=BTN_
 
 
 def crear_logo_reiniciar(padre, x, y, z, tam=0.034, col=color.white, col_btn=None):
-    # Flecha circular abierta de reinicio sin fondo extra detrás
     raiz = Entity(parent=padre, position=(x, y, z))
     radio_anillo = tam * 0.56
     grosor_arco = tam * 0.20
@@ -830,7 +889,6 @@ if tex_menu or tex_juego:
     )
     fondo_vectorial.enabled = False
 
-# Escenario vectorial de respaldo si no hay imágenes de fondo
 Entity(parent=fondo_vectorial, model='quad', position=(0, 3.3, 0.105), scale=(22, 6.2), color=CIELO_ALTO)
 Entity(parent=fondo_vectorial, model='quad', position=(0, 1.1, 0.100), scale=(22, 3.6), color=CIELO_MED_ALTO)
 Entity(parent=fondo_vectorial, model='quad', position=(0, -0.7, 0.092), scale=(22, 3.6), color=CIELO_MEDIO)
@@ -841,7 +899,6 @@ Entity(parent=fondo_vectorial, model='circle', position=(6.0, 2.9, 0.072), scale
 Entity(parent=fondo_vectorial, model='quad', position=(0, -4.0, 0.05), scale=(22, 3.4), color=LAGO_SUPERIOR)
 Entity(parent=fondo_vectorial, model='quad', position=(0, -5.0, 0.045), scale=(22, 2.0), color=LAGO_PROFUNDO)
 
-# Pétalos flotantes en UI
 petalos_ui_parent = Entity(parent=camera.ui, z=-0.005)
 random.seed(10)
 for _ in range(10):
@@ -858,7 +915,7 @@ for _ in range(10):
     pet.fase = random.uniform(0, 6.28)
     petalos_sakura.append(pet)
 
-# Contenedores raíz de cada pantalla/estado
+
 menu_principal_ui = Entity(parent=camera.ui, enabled=True)
 menu_estrellas_ui = Entity(parent=camera.ui, enabled=False)
 menu_ayuda_ui = Entity(parent=camera.ui, enabled=False)
@@ -947,7 +1004,6 @@ btn_salir = crear_boton_pildora_menu(
 )
 crear_logo_salir(menu_principal_ui, X_COL_IZQ - 0.075, -0.330, -0.08, tam=0.030, col=TEXTO_ROJO_OSC, col_btn=BTN_ROJO)
 
-# Panel derecho de selección rápida de dificultad y nivel
 X_PANEL_DER = 0.25
 
 crear_panel_redondeado(menu_principal_ui, X_PANEL_DER, -0.10, 0.08, 0.35, 0.56, SOMBRA_UI, None, radio=0.04)
@@ -1004,7 +1060,6 @@ for idx_d, nom_dif in enumerate(dificultades):
 
 
 def actualizar_selector_menu():
-    # Resalta el nivel seleccionado y marca los niveles ya completados con estrellas
     global nivel_actual
     dif_actual = dificultades[indice_dificultad]
     max_n_dif = cantidad_niveles_dif[dif_actual]
@@ -1050,8 +1105,9 @@ btn_dif_der.on_click = Func(cambiar_dificultad, 1)
 crear_panel_redondeado(menu_estrellas_ui, 0, -0.02, 0.12, 0.96, 0.84, SOMBRA_UI, None, radio=0.055)
 crear_panel_redondeado(menu_estrellas_ui, 0, -0.01, 0.10, 0.95, 0.83, PANEL_OSCURO, BANNER_BORDE_ORO, radio=0.055)
 
-Entity(parent=menu_estrellas_ui, model='circle', position=(0, 0.39, 0.06), scale=(0.24, 0.18), color=SOL_BRILLO)
-estrella_top_grande = crear_estrella_5p(menu_estrellas_ui, pos=(0, 0.39, -0.05), tam=0.145, encendido=True)
+# Logo superior de 3 estrellas centrado arriba del listón
+Entity(parent=menu_estrellas_ui, model='circle', position=(0, 0.395, 0.06), scale=(0.28, 0.17), color=SOL_BRILLO)
+top_estrellas_logo = crear_grupo_tres_estrellas(menu_estrellas_ui, pos=(0, 0.395, -0.055), escala=(0.40, 0.17, 1.0))
 
 Entity(parent=menu_estrellas_ui, model='quad', position=(-0.27, 0.275, 0.05), scale=(0.08, 0.062), rotation_z=8, color=CINTA_PLIEGUE)
 Entity(parent=menu_estrellas_ui, model='quad', position=(0.27, 0.275, 0.05), scale=(0.08, 0.062), rotation_z=-8, color=CINTA_PLIEGUE)
@@ -1129,7 +1185,6 @@ for idx_c, nom_dif in enumerate(dificultades):
 
 
 def actualizar_vista_estrellas():
-    # Refresca el conteo total de estrellas, por dificultad y los récords de cada nivel
     suma_total = 0
 
     for nom_dif in dificultades:
@@ -1216,7 +1271,6 @@ ALTURA_POSTE = 3.85
 ANCHO_POSTE = 0.56
 
 for i, x in enumerate(posiciones_x):
-    # Placa inferior, anillo dorado y poste con sombra/brillo de cada torre
     crear_capsula(mundo_juego_2d, x, -2.09, 0.77, 2.38, 0.54, ORO_PLACA_S)
     placa = crear_capsula(mundo_juego_2d, x, -2.08, 0.75, 2.30, 0.48, PLACA_TORRE_FONDO)
 
@@ -1245,7 +1299,6 @@ for i, x in enumerate(posiciones_x):
 
     crear_capsula(mundo_juego_2d, x, Y_TOPE + 0.01, 0.64, ANCHO_POSTE + 0.14, 0.22, ORO_TOPE_POSTE)
 
-    # Indicador visual de posición destino (verde si es válido, rojo si no)
     ghost = Entity(
         parent=mundo_juego_2d,
         model="quad",
@@ -1265,7 +1318,7 @@ halo_seleccion = Entity(
     enabled=False
 )
 
-# Barra superior con nivel, tiempo, movimientos, estrellas en vivo y controles
+
 crear_panel_redondeado(juego_ui, 0, 0.445, 0.08, 1.78, 0.078, BANNER_AZUL, BANNER_BORDE_ORO, radio=0.030)
 
 nivel_text = Text(parent=juego_ui, text="Fácil - Nivel 1", position=(-0.69, 0.445, -0.06), origin=(0, 0), scale=1.00, color=ORO_BRILLO)
@@ -1316,7 +1369,6 @@ if btn_silencio_total_hud.text_entity:
 
 
 def _refrescar_botones_audio():
-    # Actualiza el texto y color de los botones de música y silencio total
     if musica_silenciada:
         btn_musica_hud.text = "Música: OFF"
         btn_musica_hud.color = PANEL_INTERNO
@@ -1361,7 +1413,6 @@ def alternar_silencio_completo():
 btn_musica_hud.on_click = alternar_silencio_musica
 btn_silencio_total_hud.on_click = alternar_silencio_completo
 
-# Banner de mensajes y retroalimentación al jugador
 crear_panel_redondeado(juego_ui, 0, 0.352, 0.08, 1.04, 0.068, BANNER_AZUL, BANNER_BORDE_ORO, radio=0.034)
 crear_logo_info(juego_ui, -0.44, 0.352, -0.06, tam=0.034, col_circulo=BTN_AZUL, col_letra=color.white)
 crear_flor_sakura(juego_ui, -0.525, 0.352, -0.05, tam=0.022)
@@ -1376,7 +1427,6 @@ mensaje = Text(
     color=color.white
 )
 
-# Botones inferiores de partida
 boton_menu_juego = crear_boton_pildora_menu(
     juego_ui, "Menú",
     pos=(-0.62, -0.43, 0.02), escala=(0.220, 0.080),
@@ -1403,25 +1453,15 @@ logo_auto_ent = crear_logo_play(juego_ui, 0.506, -0.43, -0.08, tam=0.030, col=TE
 boton_auto.extras_vis.append(logo_auto_ent)
 
 
-# --- MODAL / OVERLAY DE VICTORIA (estrellas_nivel.png EN RAÍZ) ---
-ESCALA_FINAL_ESTRELLAS_VICTORIA = Vec3(0.46, 0.21, 1.0)
-
+# --- MODAL / OVERLAY DE VICTORIA (Estrella_Logro.png individual) ---
 Entity(parent=victoria_ui, model='circle', position=(0, 0.145, 0.02), scale=(0.56, 0.36), color=c_rgb(255, 224, 96, 85))
 
-if tex_estrellas_nivel is not None:
-    ent_estrellas_victoria = Entity(
-        parent=camera.ui,
-        model='quad',
-        texture=tex_estrellas_nivel,
-        position=(0.0, 0.155, -0.075),
-        scale=0,
-        color=color.white,
-        enabled=False
-    )
-else:
-    ent_estrellas_victoria = Entity(parent=camera.ui, position=(0.0, 0.155, -0.075), scale=0, enabled=False)
-    for px_f, py_f, tam_f in [(-0.14, -0.02, 0.13), (0.0, 0.02, 0.16), (0.14, -0.02, 0.13)]:
-        crear_estrella_5p(ent_estrellas_victoria, pos=(px_f, py_f, 0), tam=tam_f, encendido=True, con_sombra=True)
+ent_estrellas_victoria = crear_grupo_tres_estrellas(
+    camera.ui,
+    pos=(0.0, 0.155, -0.075),
+    escala=(0.48, 0.22, 1.0)
+)
+ent_estrellas_victoria.enabled = False
 
 Entity(parent=victoria_ui, model='quad', position=(-0.355, -0.012, 0.01), scale=(0.11, 0.072), rotation_z=-10, color=CINTA_ROJA_S)
 Entity(parent=victoria_ui, model='quad', position=(0.355, -0.012, 0.01), scale=(0.11, 0.072), rotation_z=10, color=CINTA_ROJA_S)
@@ -1446,7 +1486,6 @@ lbl_resumen_victoria = Text(
     color=color.white
 )
 
-# Botones en pantalla de victoria: Continuar y Reiniciar
 Entity(parent=victoria_ui, model='circle', position=(-0.18, -0.325, 0.03), scale=(0.40, 0.14), color=c_rgb(255, 220, 80, 95))
 boton_siguiente = crear_boton_pildora_menu(
     victoria_ui, "Continuar",
@@ -1471,7 +1510,6 @@ boton_reiniciar_victoria.extras_vis.append(logo_reiniciar_victoria)
 # =====================================================================
 
 def _actualizar_fondo_segun_modo(es_partida):
-    # Alterna entre textura de menú y textura de juego si existen
     if fondo_imagen_ent is None:
         return
     if es_partida and tex_juego:
@@ -1481,7 +1519,6 @@ def _actualizar_fondo_segun_modo(es_partida):
 
 
 def limpiar_tareas_demo():
-    # Cancela cualquier secuencia automática pendiente
     global id_demo_actual
     id_demo_actual += 1
     for t in tareas_demo:
@@ -1490,7 +1527,6 @@ def limpiar_tareas_demo():
 
 
 def _refrescar_texto_reloj():
-    # Muestra el tiempo transcurrido o restante en formato MM:SS
     if modo_contrarreloj:
         temporizador.text = f"Tiempo: {formatear_mm_ss(tiempo_restante)}"
         temporizador.color = BTN_ROJO if tiempo_restante <= 10.0 else ORO_BRILLO
@@ -1500,7 +1536,6 @@ def _refrescar_texto_reloj():
 
 
 def alternar_modo_contrarreloj():
-    # Activa o desactiva el modo contrarreloj y reconstruye el nivel actual
     global modo_contrarreloj
     if modo_auto_activo:
         return
@@ -1512,7 +1547,6 @@ def alternar_modo_contrarreloj():
 
 
 def calcular_estrellas_actuales():
-    # Calcula las estrellas según los movimientos realizados frente al óptimo (2^n - 1)
     mov_optimos = (2 ** NUM_DISCOS) - 1
     lim_3 = max(mov_optimos + 3, int(mov_optimos * 1.40))
     lim_2 = max(mov_optimos + 10, int(mov_optimos * 2.25))
@@ -1550,7 +1584,6 @@ def crear_onda_choque(x, y, col_disco):
 
 
 def lanzar_fuegos_artificiales():
-    # Genera partículas celebratorias sobre las tres torres al completar un nivel
     for cx in posiciones_x:
         for _ in range(8):
             ang = random.uniform(0, math.pi * 2)
@@ -1573,41 +1606,29 @@ def lanzar_fuegos_artificiales():
 def _ocultar_victoria():
     victoria_ui.enabled = False
     ent_estrellas_victoria.enabled = False
-    ent_estrellas_victoria.scale = 0
     if mundo_juego_2d.enabled and not modo_auto_activo:
         boton_reiniciar.set_visible_completo(True)
     actualizar_musica_fondo()
 
 
 def mostrar_modal_victoria(cant_estrellas, texto_resumen="", es_auto=False):
-    # Muestra el modal de victoria, anima las estrellas con rebote y dispara el audio de estrellas
     boton_reiniciar.set_visible_completo(False)
     boton_auto.set_visible_completo(False)
     victoria_ui.enabled = True
     lbl_resumen_victoria.text = texto_resumen
     actualizar_musica_fondo()
 
-    if cant_estrellas <= 0:
-        ent_estrellas_victoria.color = c_rgb(120, 128, 152, 225)
-    elif cant_estrellas == 1:
-        ent_estrellas_victoria.color = c_rgb(205, 192, 160, 245)
-    elif cant_estrellas == 2:
-        ent_estrellas_victoria.color = c_rgb(235, 225, 195, 250)
-    else:
-        ent_estrellas_victoria.color = color.white
-
     ent_estrellas_victoria.enabled = True
-    ent_estrellas_victoria.scale = 0
-    ent_estrellas_victoria.animate_scale(
-        ESCALA_FINAL_ESTRELLAS_VICTORIA,
-        duration=0.45,
-        curve=curve.out_back
-    )
+    if hasattr(ent_estrellas_victoria, "animar_rebote"):
+        ent_estrellas_victoria.animar_rebote(cant_estrellas)
+    else:
+        ent_estrellas_victoria.scale = 0
+        ent_estrellas_victoria.animate_scale(1.0, duration=0.45, curve=curve.out_back)
+
     reproducir_efecto_estrellas(cant_estrellas, es_auto=es_auto)
 
 
 def _registrar_record_nivel(dif_nom, niv_idx, movs_hechos, tiempo_empleado):
-    # Actualiza mejor cantidad de movimientos y mejor tiempo del nivel
     rec = records_por_nivel[dif_nom][niv_idx]
     es_nuevo_record = False
 
@@ -1623,7 +1644,6 @@ def _registrar_record_nivel(dif_nom, niv_idx, movs_hechos, tiempo_empleado):
 
 
 def _fallo_contrarreloj():
-    # Bloquea la partida al agotarse el tiempo en modo contrarreloj
     global juego_terminado, cronometro_activo, disco_arrastrado, disco_seleccionado_clic, torre_origen_clic
     juego_terminado = True
     cronometro_activo = False
@@ -1640,7 +1660,6 @@ def _fallo_contrarreloj():
 
 
 def ejecutar_movimiento_logico(idx_origen, idx_destino, es_demo=False):
-    # Valida y aplica el movimiento de un disco superior entre dos torres
     global movimientos
 
     if idx_origen is None or idx_destino is None or idx_origen == idx_destino:
@@ -1679,7 +1698,6 @@ def ejecutar_movimiento_logico(idx_origen, idx_destino, es_demo=False):
 
 
 def _generar_secuencia_hanoi(n, origen, auxiliar, destino, pasos):
-    # Algoritmo recursivo clásico de Torres de Hanói
     if n <= 0:
         return
     _generar_secuencia_hanoi(n - 1, origen, destino, auxiliar, pasos)
@@ -1688,7 +1706,6 @@ def _generar_secuencia_hanoi(n, origen, auxiliar, destino, pasos):
 
 
 def iniciar_demo_resolucion():
-    # Ejecuta la solución óptima paso a paso sin otorgar estrellas ni récords
     global modo_auto_activo, cronometro_activo, juego_terminado, id_demo_actual
     global disco_arrastrado, torre_origen_arrastre, disco_seleccionado_clic, torre_origen_clic
 
@@ -1738,7 +1755,6 @@ def iniciar_demo_resolucion():
 
 
 def construir_nivel():
-    # Limpia entidades anteriores y crea los discos del nivel actual en la Torre A
     global NUM_DISCOS, ALTO_DISCO, movimientos, tiempo, tiempo_restante
     global cronometro_activo, juego_terminado, modo_auto_activo
     global disco_arrastrado, torre_origen_arrastre, disco_seleccionado_clic, torre_origen_clic
@@ -1831,7 +1847,6 @@ def construir_nivel():
 
 
 def verificar_victoria():
-    # Comprueba si todos los discos están ordenados en la Torre C y guarda progreso
     global juego_terminado, cronometro_activo
 
     if len(torres[2]) == NUM_DISCOS:
@@ -1880,7 +1895,6 @@ def mostrar_menu_principal():
     halo_seleccion.enabled = False
     victoria_ui.enabled = False
     ent_estrellas_victoria.enabled = False
-    ent_estrellas_victoria.scale = 0
     menu_principal_ui.enabled = True
     menu_estrellas_ui.enabled = False
     menu_ayuda_ui.enabled = False
@@ -1897,7 +1911,6 @@ def mostrar_tus_estrellas():
     halo_seleccion.enabled = False
     victoria_ui.enabled = False
     ent_estrellas_victoria.enabled = False
-    ent_estrellas_victoria.scale = 0
     menu_principal_ui.enabled = False
     menu_estrellas_ui.enabled = True
     menu_ayuda_ui.enabled = False
@@ -1914,7 +1927,6 @@ def mostrar_como_jugar():
     halo_seleccion.enabled = False
     victoria_ui.enabled = False
     ent_estrellas_victoria.enabled = False
-    ent_estrellas_victoria.scale = 0
     menu_principal_ui.enabled = False
     menu_estrellas_ui.enabled = False
     menu_ayuda_ui.enabled = True
@@ -1927,7 +1939,6 @@ def iniciar_partida():
     _actualizar_fondo_segun_modo(True)
     victoria_ui.enabled = False
     ent_estrellas_victoria.enabled = False
-    ent_estrellas_victoria.scale = 0
     menu_principal_ui.enabled = False
     menu_estrellas_ui.enabled = False
     menu_ayuda_ui.enabled = False
@@ -1966,7 +1977,6 @@ boton_siguiente.on_click = avanzar_siguiente_nivel
 
 
 def obtener_torre_cercana(mx, radio_max=2.35):
-    # Devuelve el índice de la torre más cercana a la coordenada X dada
     distancias = [abs(mx - px) for px in posiciones_x]
     idx_min = distancias.index(min(distancias))
 
@@ -1977,7 +1987,6 @@ def obtener_torre_cercana(mx, radio_max=2.35):
 
 
 def input(key):
-    # Gestiona selección por clic y arrastre de discos superiores con el mouse
     global disco_arrastrado, torre_origen_arrastre, disco_seleccionado_clic, torre_origen_clic
     global mouse_down_pos, hubo_arrastre, offset_x, offset_y, cronometro_activo
 
@@ -2081,7 +2090,6 @@ def input(key):
 
 
 def _actualizar_hologramas(disco_activo, x_ref, torre_origen):
-    # Posiciona y colorea la guía visual del disco en la torre cercana al cursor
     idx_cercano = obtener_torre_cercana(x_ref)
     for i, g in enumerate(hologramas_postes):
         if i == idx_cercano:
@@ -2116,7 +2124,6 @@ _ultimo_seg_crono = -1
 
 
 def update():
-    # Actualiza pétalos, cronómetro, arrastre/guías, interpolación de discos y partículas
     global tiempo, tiempo_restante, hubo_arrastre, _ultimo_seg_crono
 
     dt = min(time.dt, 0.05)
@@ -2132,8 +2139,12 @@ def update():
             pet.x = random.uniform(-0.88, 0.88)
 
     if menu_estrellas_ui.enabled:
-        pulso = 1.0 + math.sin(t_now * 3.2) * 0.04
-        estrella_top_grande.scale = (pulso, pulso, 1)
+        pulso = 1.0 + math.sin(t_now * 3.2) * 0.03
+        top_estrellas_logo.scale = (
+            top_estrellas_logo.escala_base.x * pulso,
+            top_estrellas_logo.escala_base.y * pulso,
+            1
+        )
 
     if not mundo_juego_2d.enabled:
         return
@@ -2202,7 +2213,6 @@ def update():
             destroy(p)
 
 
-# Inicialización de datos guardados, UI y música de fondo
 cargar_progreso()
 actualizar_selector_menu()
 actualizar_vista_estrellas()
