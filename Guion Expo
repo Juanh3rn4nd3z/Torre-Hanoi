@@ -1,0 +1,86 @@
+# Guion de Venta y Presentación: Torre de Hanói (Edición Sakura)
+
+* **Duración total:** 14 minutos (margen sugerido: 13:00–13:30 min para dejar espacio a preguntas o cierre).
+* **Participantes:** Juan, Randal, Brisvey y Yessica.
+* **Rol:** Equipo desarrollador presentando el producto al ingeniero docente como un proyecto/juego listo para adoptarse, evaluarse y escalarse.
+
+---
+
+## Reparto de Tiempos (14 Minutos)
+
+| Bloque | Encargado | Tiempo | Enfoque |
+| :--- | :--- | :--- | :--- |
+| **1. Gancho comercial, contexto y recorrido visual** | **Juan** | `00:00 - 03:30` (3.5 min) | Pitch inicial, problema que resuelve el juego, identidad visual Sakura y navegación por menú, niveles y ayuda. |
+| **2. Arquitectura técnica, reglas y algoritmo recursivo** | **Randal** | `03:30 - 07:00` (3.5 min) | Estructura modular en Python/Ursina, cámara ortográfica 2D, cargadores seguros, reglas de Hanói y Auto-Resolver. |
+| **3. Progresión, récords, audio y experiencia de usuario** | **Brisvey** | `07:00 - 10:30` (3.5 min) | Sistema de estrellas en vivo, persistencia en JSON, modo contrarreloj, audio recortado y controles duales con guías. |
+| **4. Cierre de venta, valor académico y llamada a la acción** | **Yessica** | `10:30 - 14:00` (3.5 min) | Beneficios didácticos y técnicos, curva de dificultad de 3 a 8 discos, estado del repositorio y cierre comercial. |
+
+---
+
+## Guion para Copiar y Pegar
+
+### Bloque 1: Juan (`00:00 - 03:30`) — El Pitch, el Problema y la Primera Impresión
+
+**Juan:**
+> "Ingeniero, muy buenos días/tardes. Hoy venimos como equipo —Juan, Randal, Brisvey y Yessica— a presentarle **Torre de Hanói: Edición Sakura**, un juego desarrollado en Python con Ursina que no es solo una implementación más de un clásico de la lógica, sino un producto interactivo pensado para atrapar al jugador desde el primer segundo y mantenerlo enganchado partida tras partida.
+>
+> Cuando analizamos cómo suele trabajarse un problema como las Torres de Hanói, nos dimos cuenta de que muchas soluciones se quedan en interfaces básicas, en texto plano o en tableros sin identidad ni incentivos para mejorar el desempeño. Eso hace que la experiencia se sienta fría o que el jugador pierda interés rápido una vez que entiende la mecánica.
+>
+> Nosotros quisimos darle personalidad y presencia desde el inicio: una estética nocturna inspirada en Sakura, pétalos flotantes animados, paneles limpios, transiciones ordenadas y un menú principal directo donde el usuario decide cómo quiere jugar.
+>
+> Desde el menú inicial se pueden elegir tres dificultades —Fácil, Medio y Difícil—, saltar directamente a cualquiera de los niveles mediante el selector rápido de botones circulares, revisar el tablero de estrellas y récords o consultar las instrucciones en 'Cómo Jugar' sin dar rodeos.
+>
+> En resumen, lo que le estamos trayendo hoy es un juego con identidad visual, estructura clara y mecánicas diseñadas para que alguien no solo resuelva un nivel, sino que quiera volver a jugarlo para superar su propia marca. Le cedo la palabra a Randal para mostrar cómo está construido por dentro."
+
+---
+
+### Bloque 2: Randal (`03:30 - 07:00`) — Ingeniería, Reglas y Auto-Resolver
+
+**Randal:**
+> "Gracias, Juan. Desde el lado técnico, el proyecto está organizado en bloques bien definidos para que sea fácil de leer, mantener, explicar y ampliar: configuración inicial y audio, variables y persistencia, componentes gráficos, pantallas, lógica de partida y el bucle principal `update()`.
+>
+> Configuramos una cámara ortográfica fija en 2D para que las proporciones y posiciones de las torres y los discos sean exactas y estables, sin distorsiones de perspectiva. Además, construimos cargadores seguros para imágenes y sonidos: si falta algún archivo o carpeta multimedia, el programa no se rompe y mantiene un respaldo visual y funcional estable.
+>
+> También creamos componentes gráficos compuestos a partir de primitivas de Ursina —como cápsulas, paneles redondeados, triángulos nítidos, estrellas de cinco puntas y flores de sakura— para mantener bordes limpios y control total sobre el estado visual de cada elemento.
+>
+> En la lógica central validamos cada movimiento según la regla estricta de Hanói: solo se puede mover el disco superior de una torre y nunca se coloca un disco mayor sobre uno menor. Y lo más importante para demostrar el algoritmo: incorporamos la función recursiva que genera la secuencia óptima de $2^n - 1$ movimientos y alimenta el botón **Auto-Resolver**.
+>
+> Ese botón es clave tanto para el jugador como para una demostración técnica, porque permite ver la solución óptima paso a paso sin alterar las estrellas ni los récords ganados legítimamente. Ahora Brisvey les va a contar cómo convertimos cada partida en un reto medible."
+
+---
+
+### Bloque 3: Brisvey (`07:00 - 10:30`) — Recompensas, Datos, Audio y Jugabilidad
+
+**Brisvey:**
+> "Gracias, Randal. Para que el juego tenga rejugabilidad real, diseñamos un sistema de recompensas, métricas y control que acompaña al jugador durante toda la partida.
+>
+> A medida que avanzan los movimientos, la barra superior muestra en vivo cuántas estrellas conserva el jugador según qué tan cerca esté del mínimo óptimo de pasos. Si activa el **modo contrarreloj**, el reloj pasa a cuenta regresiva con un límite calculado según la cantidad de discos del nivel, sumando tensión, rapidez y una bonificación de estrella al completar el reto a tiempo.
+>
+> Cuando el jugador logra ordenar todos los discos en la Torre C, el juego calcula las estrellas obtenidas, compara los movimientos y el tiempo frente a las mejores marcas previas y guarda todo automáticamente en `progreso_hanoi.json`, para que ese avance quede reflejado en la pantalla de 'Mis Estrellas'.
+>
+> También cuidamos mucho el apartado de audio y los controles. Los clips tienen recorte de duración para evitar finales largos o silencios, la música ajusta su volumen según la pantalla activa y el jugador tiene controles independientes para silenciar solo la música o aplicar silencio total en cualquier momento.
+>
+> En el tablero, la interacción es doble: se puede arrastrar el disco superior directamente hacia otra torre o hacer clic para levantarlo con un halo de selección y luego hacer clic en la torre destino, apoyado por guías visuales que muestran en verde o rojo si el movimiento es válido. Yessica cerrará con el valor de propuesta de este proyecto."
+
+---
+
+### Bloque 4: Yessica (`10:30 - 14:00`) — Propuesta de Valor y Cierre de Venta
+
+**Yessica:**
+> "Gracias, Brisvey. Ingeniero, si miramos este proyecto desde una perspectiva práctica y académica, lo que le estamos proponiendo es una solución completa que integra lógica algorítmica, diseño de interfaz, manejo de estados, persistencia de datos en JSON y control de audio en un solo proyecto en Python.
+>
+> Para usted como docente, es un recurso visual directo para ejemplificar recursividad, crecimiento exponencial ($2^n - 1$), validación de reglas de estado y organización modular del código, en un formato mucho más atractivo y dinámico que una salida por consola.
+>
+> Para el jugador, es una experiencia progresiva que escala de 3 hasta 8 discos entre Fácil, Medio y Difícil, con retroalimentación inmediata en cada acción, efectos visuales como ondas de choque y partículas al ganar, y métricas claras para intentar mejorar en cada intento.
+>
+> Además, el código, los recursos multimedia y las instrucciones de instalación están ordenados y listos en nuestro repositorio para clonarse, instalarse y ejecutarse en pocos minutos tanto en Windows como en macOS.
+>
+> Nuestra propuesta es clara: queremos que pruebe el juego hoy mismo, evalúe su funcionamiento y nos dé su retroalimentación sobre qué mejoras, ajustes o nuevas funciones le gustaría ver en futuras iteraciones. Muchas gracias por su tiempo; quedamos abiertos a sus comentarios y preguntas."
+
+---
+
+## Consejos Rápidos para los 4 Participantes
+
+* **Transiciones fluidas:** Cada integrante debe cerrar su intervención nombrando al siguiente compañero para marcar el cambio de turno con naturalidad.
+* **Demostración en vivo:** Tengan el juego abierto y probado antes de empezar para mostrar el menú, un movimiento válido e inválido, el cambio de modo o reloj y el **Auto-Resolver** sin contratiempos.
+* **Control del tiempo:** Si al llegar al minuto `12:00` aún no entran al cierre, Yessica puede condensar los puntos principales en un minuto y dejar espacio para las observaciones del ingeniero.
