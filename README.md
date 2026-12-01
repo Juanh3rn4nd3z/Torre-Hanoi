@@ -1,4 +1,4 @@
-# Torre de Hanói — Edición Sakura
+# Torre de Hanói 
 
 Documentación técnica del código fuente en **Python + Ursina Engine** (vista 2D ortográfica). El juego implementa el clásico rompecabezas de las Torres de Hanói con estética nocturna Sakura, 3 dificultades y 15 niveles (de 3 a 8 discos), sistema de estrellas, récords persistentes en `progreso_hanoi.json`, modo contrarreloj, audio recortado y demostración automática (**Auto-Resolver**).
 
