@@ -1,40 +1,97 @@
-# Torre de Hanoi
+# 🗼 Torre de Hanoi
 
-## Requisitos e instalación
+Proyecto desarrollado en **Python** utilizando el motor gráfico **Ursina Engine**, que permite visualizar y jugar al clásico problema matemático de la Torre de Hanoi en un entorno tridimensional.
 
-Para ejecutar este proyecto en cualquier computadora, necesitas tener instalado lo siguiente:
+## 📋 Requisitos del sistema
 
-- **Python 3.10 o superior** (compatible con Python 3.10–3.14).
-- **Ursina**, la librería utilizada para desarrollar el entorno 3D del juego.
+Antes de ejecutar el proyecto, asegúrate de contar con los siguientes requisitos:
+
+- **Sistema operativo:** Windows, macOS o Linux.
+- **Python:** versión 3.10 o superior (compatible con versiones de Python 3.10 a 3.14).
+- **Pip:** administrador de paquetes de Python, necesario para instalar las dependencias.
+- **Ursina Engine:** biblioteca de Python utilizada para crear y controlar los elementos gráficos en 3D.
+
+### Verificar la instalación de Python
+
+Para comprobar que Python está instalado correctamente, abre una terminal o consola de comandos y ejecuta:
+
+**Windows:**
+
+```powershell
+python --version
+```
+
+**macOS / Linux:**
+
+```bash
+python3 --version
+```
+
+El resultado debe mostrar una versión igual o superior a Python 3.10.
+
+## ⚙️ Instalación y configuración
+
+Sigue estos pasos para descargar, instalar y ejecutar el proyecto.
 
 ### 1. Clonar el repositorio
 
-Abre una terminal y ejecuta los siguientes comandos:
+Primero, abre una terminal y dirígete a la carpeta donde deseas guardar el proyecto.
+
+Ejecuta el siguiente comando para descargar el repositorio desde GitHub:
 
 ```bash
 git clone https://github.com/Juanh3rn4nd3z/Torre-Hanoi.git
+```
+
+Una vez finalizada la descarga, accede a la carpeta del proyecto:
+
+```bash
 cd Torre-Hanoi
 ```
 
 ### 2. Instalar las dependencias
 
-Instala la librería **Ursina** según tu sistema operativo.
+El proyecto utiliza **Ursina Engine**, una biblioteca que permite desarrollar aplicaciones y videojuegos en entornos tridimensionales mediante Python.
 
-**Windows (PowerShell):**
+Para instalarla, utiliza el siguiente comando según tu sistema operativo:
+
+**Windows (PowerShell o CMD):**
 
 ```powershell
-pip install ursina
+python -m pip install ursina
 ```
 
 **macOS / Linux (Terminal):**
 
 ```bash
-pip3 install ursina
+python3 -m pip install ursina
 ```
 
-### 3. Ejecutar el juego
+Espera a que finalice la instalación. Pip descargará e instalará Ursina junto con las dependencias necesarias para su funcionamiento.
 
-Una vez instaladas las dependencias, ejecuta el siguiente comando:
+### 3. Verificar la instalación de Ursina
+
+Para comprobar que la biblioteca se instaló correctamente, ejecuta:
+
+**Windows:**
+
+```powershell
+python -m pip show ursina
+```
+
+**macOS / Linux:**
+
+```bash
+python3 -m pip show ursina
+```
+
+Si la instalación fue exitosa, se mostrará información sobre el paquete, incluyendo su versión y ubicación.
+
+### 4. Ejecutar el proyecto
+
+Una vez completados los pasos anteriores, asegúrate de estar dentro de la carpeta `Torre-Hanoi`.
+
+Ejecuta el archivo principal del juego:
 
 **Windows:**
 
@@ -48,11 +105,43 @@ python Torre-Hanoi.py
 python3 Torre-Hanoi.py
 ```
 
-## Tecnologías utilizadas
+Si todo está configurado correctamente, se iniciará la aplicación y aparecerá la ventana del juego.
 
-- **Python:** lenguaje de programación principal.
-- **Ursina Engine:** motor utilizado para desarrollar el entorno y las mecánicas 3D.
+## 🛠️ Tecnologías utilizadas
+
+| Tecnología | Descripción |
+|---|---|
+| Python 3.10+ | Lenguaje de programación utilizado para desarrollar la lógica del proyecto. |
+| Ursina Engine | Motor gráfico utilizado para crear el entorno tridimensional y representar los elementos del juego. |
+| Pip | Herramienta utilizada para instalar y administrar las dependencias. |
+| Git | Sistema de control de versiones utilizado para descargar el repositorio. |
+
+## ❓ Solución de problemas
+
+A continuación, se presentan algunos errores comunes que pueden aparecer durante la instalación o ejecución.
+
+**1. Python no se reconoce como comando**
+
+- Comprueba que Python esté instalado.
+- En Windows, verifica que esté agregado al PATH del sistema.
+- Reinicia la terminal después de instalar Python.
+
+**2. Error: `No module named 'ursina'`**
+
+Este error indica que la biblioteca Ursina no está instalada en el entorno de Python que estás utilizando.
+
+Solución:
+
+```bash
+python -m pip install ursina
+```
+
+En macOS o Linux, utiliza `python3` en lugar de `python`.
+
+**3. Error al ejecutar el archivo**
+
+- Comprueba que estás dentro de la carpeta `Torre-Hanoi`.
+- Verifica que el archivo `Torre-Hanoi.py` exista.
+- Asegúrate de ejecutar el comando correspondiente a tu sistema operativo.
 
 ---
-
-¡Listo! Ahora puedes ejecutar y disfrutar del juego de la Torre de Hanoi.
