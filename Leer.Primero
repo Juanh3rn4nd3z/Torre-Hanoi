@@ -1,27 +1,58 @@
+# Torre de Hanoi
 
-## Requisitos e Instalación
+## Requisitos e instalación
 
-Para que el proyecto funcione en cualquier computadora solo necesitas **Python 3.10 o superior** (compatible con Python 3.10–3.14) y la librería **ursina**.
+Para ejecutar este proyecto en cualquier computadora, necesitas tener instalado lo siguiente:
+
+- **Python 3.10 o superior** (compatible con Python 3.10–3.14).
+- **Ursina**, la librería utilizada para desarrollar el entorno 3D del juego.
 
 ### 1. Clonar el repositorio
+
+Abre una terminal y ejecuta los siguientes comandos:
+
 ```bash
-git clone [https://github.com/Juanh3rn4nd3z/Torre-Hanoi.git](https://github.com/Juanh3rn4nd3z/Torre-Hanoi.git)
+git clone https://github.com/Juanh3rn4nd3z/Torre-Hanoi.git
 cd Torre-Hanoi
-2. Instalar la dependencia necesaria
-Windows:
+```
 
-PowerShell
+### 2. Instalar las dependencias
+
+Instala la librería **Ursina** según tu sistema operativo.
+
+**Windows (PowerShell):**
+
+```powershell
 pip install ursina
-macOS:
+```
 
-Bash
+**macOS / Linux (Terminal):**
+
+```bash
 pip3 install ursina
-3. Ejecutar el juego
-Windows:
+```
 
-PowerShell
+### 3. Ejecutar el juego
+
+Una vez instaladas las dependencias, ejecuta el siguiente comando:
+
+**Windows:**
+
+```powershell
 python Torre-Hanoi.py
-macOS:
+```
 
-Bash
+**macOS / Linux:**
+
+```bash
 python3 Torre-Hanoi.py
+```
+
+## Tecnologías utilizadas
+
+- **Python:** lenguaje de programación principal.
+- **Ursina Engine:** motor utilizado para desarrollar el entorno y las mecánicas 3D.
+
+---
+
+¡Listo! Ahora puedes ejecutar y disfrutar del juego de la Torre de Hanoi.
